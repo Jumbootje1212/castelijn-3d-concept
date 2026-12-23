@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f6f4f0">
+  <title>Castelijn · Foliant TF-TS — 3D-concept van Silas Studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23f6f4f0'/%3E%3Cpath d='M7 23Q5 16 32 16Q59 16 57 23Q51 46 32 47Q13 46 7 23Z' fill='%23272420'/%3E%3Cpath d='M44 16V47' stroke='%23f6f4f0' stroke-width='2'/%3E%3C/svg%3E">
+  <style>
+    :root{color-scheme:light;--paper:#f6f4f0;--ink:#272521;--stone:#665f56;--wash:#cfc9bf;--accent:#895b35}
+    *{box-sizing:border-box}
+    body,h1,p,figure{margin:0}
+    body{font:400 16px/1.35 "Helvetica Neue",Arial,sans-serif;background:var(--paper);color:var(--ink);display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:16px 0}
+    main{width:93vw;max-width:1760px;width:min(93vw,calc(177.77778vh - 252px));width:min(93vw,calc(177.77778svh - 252px))}
+    header{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:0 0 18px}
+    h1{font-size:clamp(17px,1.42vw,24px);font-weight:500;line-height:1.2;letter-spacing:-.03em}
+    .byline{font-size:clamp(12px,.93vw,15px);line-height:1.25;color:var(--stone)}
+    .dot{display:inline-block;margin:0 .29em;color:var(--accent)}
+    figure{width:100%}
+    video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#e6ded5}
+    .enabled video{cursor:pointer;touch-action:manipulation}
+    .sr{position:absolute;height:1px;width:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    .controls{display:none;align-items:center;gap:clamp(8px,1.3vw,23px);padding-top:12px}
+    .enabled .controls{display:flex}
+    button,input{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+    button{display:grid;place-items:center;background:transparent;border:0;padding:0;flex:0 0 44px;width:44px;height:44px;transition:opacity .2s,background .2s}
+    button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    button.primary{border-radius:100%;background:var(--ink);color:var(--paper)}
+    button svg{width:21px;height:21px;display:block;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+    #start svg{width:18px;height:18px}
+    .toggle svg:nth-child(2),.toggle[data-alt] svg:first-child{display:none}
+    .toggle[data-alt] svg:nth-child(2){display:block}
+    .time{font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.015em;white-space:nowrap}
+    .duration{color:var(--stone)}
+    .duration::before{content:'/';margin:0 .55em;color:#89837b}
+    #seek{--p:0%;height:44px;flex:1;min-width:38px;appearance:none;-webkit-appearance:none;margin:0 0 0 2px;background:linear-gradient(to right,var(--ink) var(--p),var(--wash) var(--p)) no-repeat center/100% 2px;border-radius:0;touch-action:pan-y}
+    #seek::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:9px;background:var(--ink);border-radius:9px;box-shadow:none;border:0}
+    #seek::-moz-range-thumb{width:9px;height:9px;background:var(--ink);border-radius:9px;box-shadow:none;border:0}
+    #seek::-moz-range-track{background:transparent}
+    .commands{display:flex;gap:2px;margin-right:-11px}
+    #error{font-size:14px;margin-top:12px}
+    a{color:inherit;text-underline-offset:.2em}
+    @media(hover:hover){
+      button:hover{opacity:.64}
+      button.primary:hover{background:var(--accent);opacity:1}
+    }
+    @media(max-width:700px) and (orientation:portrait){
+      main{width:100vw}
+      header{padding:0 16px 15px;align-items:center;gap:7px}
+      h1{font-size:clamp(15px,4.35vw,22px)}
+      .byline{font-size:clamp(11px,3vw,14px)}
+      .controls{padding:10px 16px 0;gap:10px}
+      .commands{gap:0}
+      .time{font-size:12px}
+    }
+    @media(max-width:460px){
+      .byline{display:flex;align-items:end;flex-direction:column-reverse;gap:1px}
+      .byline span:last-child{color:var(--ink);font-weight:500}
+      .byline .dot{display:none}
+      .controls{gap:9px}
+      .duration::before{margin:0 .32em}
+    }
+    @media(max-width:330px){.duration{display:none}}
+    @media(max-height:560px) and (orientation:landscape){
+      body{padding:0}
+      main{width:min(94vw,calc(177.77778vh - 106px));width:min(94vw,calc(177.77778svh - 106px))}
+      header{display:none}
+      .controls{padding-top:6px}
+      button.primary{transform:scale(.88)}
+    }
+    figure.expanded{position:fixed;inset:0;z-index:10;--paper:#191816;--ink:#f6f4f0;--stone:#c1bcb4;--wash:#5e5952;display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--paper);color:var(--ink);width:100%;height:100%;padding:max(8px,env(safe-area-inset-top)) 0 max(8px,env(safe-area-inset-bottom))}
+    figure.expanded video{max-width:100%;max-height:calc(100% - 60px);min-height:0;width:100%;height:auto;background:var(--paper)}
+    figure.expanded .controls{width:calc(100% - 40px);max-width:1600px;flex-shrink:0}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Castelijn<span class="dot">·</span>Foliant TF-TS</h1>
+      <p class="byline"><span>3D-concept</span><span class="dot">·</span><span>Silas Studio</span></p>
+    </header>
+    <figure id="player" aria-label="Foliant TF-TS">
+      <video id="film" width="1920" height="1080" playsinline controls preload="metadata" poster="foliant.jpg" aria-label="Castelijn Foliant TF-TS, productfilm van 16 seconden" aria-describedby="description">
+        <source src="castelijn-foliant-web.mp4" type="video/mp4">
+        <a href="castelijn-foliant-web.mp4">Bekijk de film als mp4</a>
+      </video>
+      <div class="controls" role="group" aria-label="Filmbediening">
+        <button id="start" class="primary toggle" type="button" aria-label="Afspelen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M5.5 2.8v18.4c0 .55.52.9 1.03.61l15.3-9.16a.74.74 0 0 0 0-1.3L6.53 2.2a.66.66 0 0 0-1.03.6Z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M5 3h5v18H5zm9 0h5v18h-5z"/></svg>
+        </button>
+        <div class="time" aria-hidden="true"><span id="elapsed">0:00</span><span class="duration">0:16</span></div>
+        <input id="seek" aria-label="Afspeelpositie" type="range" min="0" max="16" step="0.01" value="0" aria-valuetext="0 van 16 seconden">
+        <div class="commands">
+          <button id="sound" class="toggle" type="button" aria-label="Geluid uitzetten">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.7a9 9 0 0 1 0 12.6"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path d="m16 9 5.5 6M16 15l5.5-6"/></svg>
+          </button>
+          <button id="expand" class="toggle" type="button" aria-label="Volledig scherm">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
+          </button>
+        </div>
+      </div>
+      <figcaption class="sr" id="description">Een vrijblijvend 3D-concept van Silas Studio met muziek en zachte scharniergeluiden. De camera volgt de gebogen eiken poot en de zichtbare lagen multiplex onder het matte Polaris-blad. Het vouwblad van 62 cm gaat omhoog en de steunpoot draait eronder. Van boven en schuin van voren zien we de 245 cm lange tafel van Dick Spierenburg.</figcaption>
+    </figure>
+    <p id="error" role="alert" hidden>Afspelen lukt niet. <a href="castelijn-foliant-web.mp4">Open de mp4</a></p>
+  </main>
+  <script>
+    (() => {
+      const byId = id => document.getElementById(id);
+      const film = byId('film'), player = byId('player'), start = byId('start');
+      const sound = byId('sound'), expand = byId('expand'), seek = byId('seek');
+      const elapsed = byId('elapsed'), error = byId('error');
+      const label = (button, alt, value) => {
+        button.toggleAttribute('data-alt', alt);
+        button.setAttribute('aria-label', value);
+        button.title = value;
+      };
+      let raf = 0;
+      const duration = () => Number.isFinite(film.duration) ? film.duration : 16;
+      const update = () => {
+        const d = duration(), t = film.ended ? d : film.currentTime;
+        const seconds = Math.floor(t);
+        const clock = '0:' + String(seconds).padStart(2,'0');
+        if (clock !== elapsed.textContent) {
+          elapsed.textContent = clock;
+          seek.setAttribute('aria-valuetext',seconds+' van 16 seconden');
+        }
+        seek.max = d;
+        seek.value = t;
+        seek.style.setProperty('--p', t/d*100+'%');
+      };
+      function tick() {
+        update();
+        if (!film.paused && !film.ended) raf = requestAnimationFrame(tick);
+      }
+      function state() {
+        const running = !film.paused && !film.ended;
+        label(start, running, running ? 'Pauzeren' : film.ended ? 'Opnieuw afspelen' : 'Afspelen');
+        cancelAnimationFrame(raf);
+        tick();
+      }
+      function volume() {
+        label(sound,film.muted,film.muted ? 'Geluid aanzetten' : 'Geluid uitzetten');
+      }
+      function screen() {
+        const on = document.fullscreenElement === player || player.classList.contains('expanded');
+        label(expand,on,on ? 'Volledig scherm sluiten' : 'Volledig scherm');
+      }
+      function toggle() {
+        error.hidden = true;
+        if (!film.paused) { film.pause(); return; }
+        if (film.ended) film.currentTime = 0;
+        const p = film.play();
+        if (p) p.catch(e => { if (e.name !== 'AbortError') error.hidden = false; });
+      }
+      function fullscreen() {
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+          return;
+        }
+        if (player.classList.contains('expanded')) {
+          player.classList.remove('expanded');
+          screen();
+          return;
+        }
+        if (!document.fullscreenEnabled && film.webkitEnterFullscreen) {
+          try { film.webkitEnterFullscreen(); return; } catch {}
+        }
+        player.classList.add('expanded');
+        screen();
+        if (document.fullscreenEnabled && player.requestFullscreen) {
+          player.requestFullscreen().catch(() => {});
+        }
+      }
+      start.addEventListener('click',toggle);
+      film.addEventListener('click',toggle);
+      sound.addEventListener('click',() => {film.muted = !film.muted;});
+      expand.addEventListener('click',fullscreen);
+      seek.addEventListener('input',() => {film.currentTime = Number(seek.value); update();});
+      for (const event of ['play','pause','ended','seeked']) film.addEventListener(event,state);
+      for (const event of ['loadedmetadata','timeupdate']) film.addEventListener(event,update);
+      film.addEventListener('volumechange',volume);
+      film.addEventListener('playing',() => {error.hidden = true;});
+      film.addEventListener('error',() => {error.hidden = false;});
+      film.querySelector('source').addEventListener('error',() => {error.hidden = false;});
+      document.addEventListener('fullscreenchange',() => {
+        player.classList.toggle('expanded',document.fullscreenElement === player);
+        screen();
+      });
+      document.addEventListener('keydown',e => {
+        if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+        const key = e.key.toLowerCase();
+        if (key === 'k' || (key === ' ' && !(e.target.closest('button,a')))) toggle();
+        else if (key === 'escape' && player.classList.contains('expanded') && !document.fullscreenElement) fullscreen();
+        else if (key === 'm') sound.click();
+        else if (key === 'f') fullscreen();
+        else if (key === 'arrowright' || key === 'arrowleft') {
+          film.currentTime = Math.max(0,Math.min(duration(),film.currentTime+(key==='arrowright'?1:-1)));
+        } else return;
+        e.preventDefault();
+      });
+      state(); volume(); screen();
+      film.controls = false;
+      player.classList.add('enabled');
+    })();
+  </script>
+</body>
+</html>
